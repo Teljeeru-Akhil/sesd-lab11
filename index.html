@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather Dashboard — Assignment</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Weather Dashboard</h1>
+    <p class="subtitle">Current weather + 5-day forecast (OpenWeatherMap)</p>
+  </header>
+
+  <main class="container">
+    <!-- Version 1: Fixed city -->
+    <section class="card">
+      <h2>Version 1 — Fixed city</h2>
+      <p>Shows current weather for a fixed city (default: <strong>New Delhi</strong>).</p>
+      <div id="fixed-city" class="weather-block">
+        <button id="load-fixed" class="btn">Load Fixed City Weather</button>
+        <div id="fixed-result" class="result"></div>
+      </div>
+    </section>
+
+    <!-- Version 2: Search city + 5-day forecast -->
+    <section class="card">
+      <h2>Version 2 — Search & 5-day forecast</h2>
+      <form id="search-form" class="search-form" onsubmit="return false;">
+        <input id="city-input" type="text" placeholder="Enter city (e.g., London)" required />
+        <select id="units-select" title="Units">
+          <option value="metric">Celsius (°C)</option>
+          <option value="imperial">Fahrenheit (°F)</option>
+        </select>
+        <button id="search-btn" class="btn">Search</button>
+      </form>
+
+      <div id="current-weather" class="result"></div>
+      <h3>5-day Forecast</h3>
+      <div id="forecast" class="forecast-grid"></div>
+    </section>
+
+    <!-- Testing & utilities -->
+    <section class="card small">
+      <h3>Dev / Test utilities</h3>
+      <button id="test-btn" class="btn">Run JS tests (console)</button>
+      <div id="test-output" class="result small-output"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Built using OpenWeatherMap (free tier). Replace API key in <code>script.js</code>.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
